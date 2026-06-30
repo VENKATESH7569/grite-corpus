@@ -1,0 +1,27 @@
+# Reproducibility pin for the grite-paper empirical results.
+# Every figure/table is regenerable from (grite @ commit) + (seed config) + (dataset version).
+
+[grite]
+# Pinned commit SHA of ../grite used to produce all results. Set after the harness lands.
+repo = "https://github.com/neul-labs/grite"
+commit = "TBD"
+
+[dataset]
+# Frozen T2 coordination-log dataset (agent-in-the-loop runs), tidy one-row-per-event schema.
+name = "grite-coordination-log"
+version = "0.0.0-dev"
+path = "data/"
+schema = "data/SCHEMA.md"
+datasheet = "data/DATASHEET.md"
+
+[experiments]
+# Seeds for the synthetic (T1) experiments. Same seeds => byte-identical CSVs.
+seeds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+reps_per_cell = 30
+agent_counts = [2, 4, 8, 16, 32, 64]
+coordination_arms = ["no-coord", "locks-only", "locks-plus-state"]
+scenarios = ["burst", "sustained", "ramp"]
+
+[toolchain]
+rust = "TBD"   # pinned from ../grite/rust-toolchain.toml if present
+python = ">=3.10"
